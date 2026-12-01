@@ -46,7 +46,7 @@ Uma só barra lateral (no celular, o botão ☰ abre a mesma barra como gaveta):
 
 | Grupo | Itens |
 |---|---|
-| Principal | **Eventos** (página de abertura) · **Vendas** · **Check-in** · **Artistas** |
+| Principal | **Eventos** (página de abertura) · **Vendas** · **Check-in** · **Artistas** · **Locais** |
 | Sistema | **Usuários** · **Configurações** |
 | Rodapé | Conta: Minha senha · Sair |
 
@@ -86,6 +86,30 @@ Todo evento nasce de um artista. O artista guarda a identidade que os eventos he
 **Desativar x excluir** (`artists/actions.ts`)
 - **Desativar** (arquivar): o artista some das listas e não aceita eventos novos ("Artista desativado: reative antes de criar eventos"). Nada é apagado. É a saída quando já há vendas.
 - **Excluir** é definitivo e **só é permitido se nenhum evento do artista tem pedidos**, porque pedido é registro financeiro. Exige **digitar o nome exato do artista** para confirmar. Apaga os eventos, lotes, poltronas, mídias e arquivos junto.
+
+## 4b. Locais (teatros) e mapa de poltronas
+
+Um **Local** é um teatro cadastrado uma vez, com o mapa de poltronas pronto para ser reaproveitado pelos eventos. *(Nesta fase o mapa é cadastrado e conferido; escolher o Local no evento e vender poltronas vem na fase seguinte.)*
+
+- **Cadastro:** nome, estado e cidade (lista oficial do IBGE). Cada local tem um endereço (slug) único. Dá para **arquivar** (some da lista, o mapa fica guardado) e **excluir** (exige digitar o nome exato).
+- **Mapa por setores:** cada setor tem **nome** (Plateia A, Camarote D…), **andar** (Plateia, Mezanino, Camarotes…) e **posição** (esquerda, centro, direita ou largura toda). Setores do mesmo andar e da mesma posição ficam um abaixo do outro. Cada andar mostra o **palco** no topo.
+- **Fileiras em texto, uma por linha**, por exemplo `A: 1-7 | 8-21 ; pcd=20-21`:
+  - `1-21` = poltronas de 1 a 21; `1-21, 23-29` pula o 22 (a numeração pode ter buracos); `1-33:2` = de 2 em 2 (lado ímpar) e `2-34:2` (lado par);
+  - `|` desenha um **corredor** no meio da fileira;
+  - depois de `;` ficam as marcações: **pcd, obeso, cortesia, cabine, bloqueada** (com os mesmos números) e `dir=desc` (mostra os números decrescendo da esquerda para a direita);
+  - linhas começando com `#` são comentários.
+- **Poltronas especiais** (PCD, obeso, cortesia, cabine técnica, bloqueada) **ficam fora da venda online**. Só as poltronas normais são "à venda".
+- **Conferência com o PDF:** em cada setor dá para digitar o total que consta no PDF do teatro; o editor avisa se confere ("✓ Confere") ou quanto difere. O total de poltronas e quantas estão à venda aparecem no topo.
+- **Gerador de fileiras** (de A até N com os mesmos números) para preencher rápido blocos iguais.
+- **Ler o PDF do teatro e montar o mapa** (painel "PDF do teatro" ao lado do editor). Escolha o PDF (ou uma foto/imagem do mapa):
+  - **PDF com texto (vetorial)** é lido **sem IA e sem enviar nada**: o sistema pega cada número com a posição na página e reconstrói setores (esquerdo, central, direito) e fileiras, com buracos, ímpares e pares. Quem quiser pode renomear os setores, ajustar o andar e marcar as poltronas especiais depois.
+  - **PDF em imagem** (a maioria): botão **Ler o mapa com IA**. O painel sugere as páginas do mapa (pula páginas de regulamento), até 4 por leitura, e aceita uma dica opcional. **Só as páginas escolhidas são enviadas à IA, e só quando você pede.** Precisa da chave `ANTHROPIC_API_KEY` configurada; sem ela, o painel avisa e o mapa é montado à mão.
+  - **A IA só propõe; quem confirma é você.** O resultado vai para o editor sem salvar. Os totais que o PDF cita (ex.: "Plateia A 256") preenchem o campo de conferência de cada setor, e o editor mostra "✓ Confere" ou "✕ Difere". Tabelas "inicial/final" do PDF são tratadas como a fonte mais confiável.
+  - Se já houver setores montados, o sistema pede confirmação antes de substituí-los.
+- **Prévia ao vivo** do mapa, que se ajusta à largura da tela e tem o botão **Tamanho real**.
+- **PDF de referência:** abre ao lado do editor só para consulta. **O arquivo fica no computador de quem usa; não é enviado nem guardado** (por isso funciona até com PDFs de dezenas de MB).
+- **O mapa só é salvo sem erros:** qualquer linha inválida (fileira repetida, número repetido, marcação fora da fileira, faixa invertida) mostra o número da linha e bloqueia o botão Salvar. Limites: 24 setores, 120 fileiras por setor, 300 poltronas por fileira e 6.000 por local.
+- Toda criação, edição de dados, salvamento do mapa, arquivamento e exclusão ficam na **auditoria**.
 
 ## 5. Eventos: ciclo de vida
 

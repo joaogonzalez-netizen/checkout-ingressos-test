@@ -53,6 +53,9 @@ export function AdminSidebar({ email, logoutAction }: { email: string; logoutAct
           <NavLink href="/admin/artists" icon="mic">
             Artistas
           </NavLink>
+          <NavLink href="/admin/venues" icon="pin">
+            Locais
+          </NavLink>
         </nav>
         <nav aria-label="Sistema" className="bo-nav bo-nav-system">
           <span className="bo-nav-label">Sistema</span>

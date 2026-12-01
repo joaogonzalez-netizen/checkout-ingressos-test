@@ -388,3 +388,32 @@ a.bo-btn-primary, a.bo-btn-primary:hover { color: var(--white); }
 .bo-door-pin b { font-size: 30px; letter-spacing: 0.3em; font-variant-numeric: tabular-nums; }
 .bo-door-qr { margin: 0; text-align: center; max-width: 170px; }
 .bo-door-qr img { border: 1px solid var(--n-200); border-radius: 12px; padding: 6px; background: #fff; }
+
+/* Locais: editor do mapa de poltronas */
+.bo-venue-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; align-items: start; }
+@media (min-width: 1280px) { .bo-venue-grid { grid-template-columns: minmax(0, 1fr) minmax(380px, 460px); } }
+.bo-venue-main { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+.bo-venue-ref { position: sticky; top: 16px; }
+.bo-venue-ref-view { margin-top: 12px; }
+.bo-venue-ref-view object, .bo-venue-ref-view img { width: 100%; height: 70vh; border: 1px solid var(--n-200); border-radius: 10px; object-fit: contain; background: #fff; }
+.bo-vtabs { display: flex; gap: 6px; flex-wrap: wrap; margin: 6px 0 14px; }
+.bo-vtab { display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--n-300); background: var(--white); border-radius: 999px; padding: 7px 14px; font: inherit; font-weight: 600; cursor: pointer; color: var(--n-700); min-height: 38px; }
+.bo-vtab span { font-size: 11px; background: var(--n-200); border-radius: 999px; padding: 1px 8px; }
+.bo-vtab[aria-selected="true"] { background: var(--g-600); border-color: var(--g-600); color: #fff; }
+.bo-vtab[aria-selected="true"] span { background: rgba(255, 255, 255, 0.25); }
+.bo-vtab.has-issue { border-color: var(--danger); }
+.bo-vtab-add { border-style: dashed; color: var(--g-700); }
+.bo-mono { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 13px; line-height: 1.55; white-space: pre; overflow: auto; }
+.bo-vissues { margin: 8px 0 0; padding: 10px 14px 10px 30px; background: var(--danger-bg); color: var(--danger); border-radius: 8px; font-size: 13px; }
+.bo-vhelp { margin-top: 10px; font-size: 13px; }
+.bo-vhelp summary { cursor: pointer; color: var(--g-700); font-weight: 600; }
+.bo-vhelp ul { margin: 8px 0 0; padding-left: 20px; display: flex; flex-direction: column; gap: 4px; }
+.bo-vgen { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-top: 12px; padding: 10px 12px; background: var(--n-100); border-radius: 10px; font-size: 13px; }
+.bo-vgen label { display: inline-flex; align-items: center; gap: 6px; }
+.bo-vgen input { width: 44px; padding: 6px 8px; border: 1px solid var(--n-300); border-radius: 8px; font: inherit; text-align: center; text-transform: uppercase; }
+.bo-vgen input.wide { width: 120px; text-transform: none; }
+.bo-vm-scroll { overflow: auto; max-height: 75vh; border: 1px solid var(--n-200); border-radius: 10px; padding: 12px; }
+.bo-vm-scroll .vm { width: max-content; min-width: 100%; }
+
+.bo-pdfresult { margin-top: 12px; padding: 12px 14px; background: var(--g-50); border: 1px solid var(--g-100); border-radius: 12px; display: flex; flex-direction: column; gap: 8px; }
+.bo-pdfresult p { margin: 0; }

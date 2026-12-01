@@ -1,0 +1,31 @@
+/* Mapa esquemático de poltronas. Cores por tipo de poltrona; sem dependência do tema do backoffice ou da página de vendas. */
+.vm { --vm-normal: #3cb878; --vm-pcd: #2f6fe0; --vm-obeso: #d9739a; --vm-cortesia: #e0a526; --vm-cabine: #8a949c; --vm-bloq: #c9cfd3; display: flex; flex-direction: column; gap: 22px; font-size: 12px; }
+.vm-empty { padding: 28px 16px; text-align: center; color: #6f7a82; border: 1px dashed #cfd5d9; border-radius: 12px; }
+.vm-level { display: flex; flex-direction: column; gap: 10px; }
+.vm-level-title { margin: 0; font-size: 13px; text-transform: uppercase; letter-spacing: 0.06em; color: #454f56; }
+.vm-stage { text-align: center; background: #1d2327; color: #fff; font-weight: 800; letter-spacing: 0.3em; padding: 8px; border-radius: 0 0 40px 40px / 0 0 18px 18px; font-size: 12px; }
+.vm-sections { display: grid; grid-template-columns: repeat(3, max-content); justify-content: center; gap: 18px 26px; align-items: start; overflow-x: auto; padding: 2px 2px 8px; max-width: 100%; }
+.vm-section { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.vm-section-head { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; border-bottom: 1px solid #e3e7ea; padding-bottom: 4px; }
+.vm-section-head b { font-size: 13px; }
+.vm-section-head span { color: #6f7a82; font-size: 11px; }
+.vm-rows { display: flex; flex-direction: column; gap: 3px; }
+.vm-row { display: flex; align-items: center; gap: 6px; }
+.vm-label { width: 18px; text-align: center; color: #6f7a82; font-size: 11px; flex-shrink: 0; }
+.vm-seats { display: flex; gap: 14px; }
+.vm-group { display: flex; gap: 2px; }
+.vm-seat { width: 22px; height: 20px; display: inline-flex; align-items: center; justify-content: center; border-radius: 4px; font-size: 9px; font-weight: 600; color: #fff; background: var(--vm-normal); flex-shrink: 0; font-variant-numeric: tabular-nums; }
+.vm-seat.k-pcd { background: var(--vm-pcd); }
+.vm-seat.k-obeso { background: var(--vm-obeso); }
+.vm-seat.k-cortesia { background: transparent; color: #8a5a00; border: 2px solid var(--vm-cortesia); }
+.vm-seat.k-cabine { background: var(--vm-cabine); }
+.vm-seat.k-bloqueada { background: var(--vm-bloq); color: #6f7a82; background-image: repeating-linear-gradient(45deg, transparent 0 3px, rgba(0,0,0,0.08) 3px 4px); }
+.vm-legend { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 16px; color: #454f56; }
+.vm-legend li { display: inline-flex; align-items: center; gap: 6px; }
+.vm-legend .vm-seat { width: 16px; height: 14px; }
+
+/* Ajuste automático à largura (FitToWidth): o conteúdo mantém o tamanho natural e é reduzido por transform. */
+.vm-fit { width: 100%; overflow: hidden; }
+.vm-fit-inner { width: max-content; transform-origin: top left; }
+.vm-fit-inner .vm-sections { overflow: visible; max-width: none; }
+.vm-fit-inner .vm-stage { min-width: 100%; }
