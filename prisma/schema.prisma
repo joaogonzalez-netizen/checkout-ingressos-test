@@ -418,3 +418,46 @@ model MockPayment {
 
   @@map("mock_payments")
 }
+
+/// Local (teatro): o mapa de poltronas é cadastrado uma vez e reaproveitado pelos eventos.
+model Venue {
+  id         String         @id @default(cuid())
+  name       String
+  slug       String         @unique
+  city       String?
+  state      String?
+  archivedAt DateTime?      @map("archived_at")
+  createdAt  DateTime       @default(now()) @map("created_at")
+  updatedAt  DateTime       @updatedAt @map("updated_at")
+  sections   VenueSection[]
+
+  @@map("venues")
+}
+
+/// Setor do local (Plateia A, Camarote D, Mezanino...). `level` agrupa setores que ficam no mesmo andar; `area` os posiciona no esquema.
+model VenueSection {
+  id       String     @id @default(cuid())
+  venueId  String     @map("venue_id")
+  venue    Venue      @relation(fields: [venueId], references: [id], onDelete: Cascade)
+  name     String
+  level    String     @default("Plateia")
+  area     String     @default("center")
+  position Int        @default(0)
+  rows     VenueRow[]
+
+  @@index([venueId])
+  @@map("venue_sections")
+}
+
+/// Fileira de um setor. `spec` guarda a linha do mapa em texto (ex.: "1-7 | 8-21 ; pcd=20-21"), lida por lib/venue-map.ts.
+model VenueRow {
+  id        String       @id @default(cuid())
+  sectionId String       @map("section_id")
+  section   VenueSection @relation(fields: [sectionId], references: [id], onDelete: Cascade)
+  label     String
+  spec      String
+  position  Int          @default(0)
+
+  @@index([sectionId])
+  @@map("venue_rows")
+}
